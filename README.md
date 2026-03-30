@@ -49,38 +49,32 @@ Source entity JSON data structure:
 
 Script location:
 
-- `scripts/unfi.ps1`
+* `scripts/unfi.ps1`
 
 What it does:
 
-- Reads `sources.json`
-- Builds normalized source lists (prefix: `netscan_`)
-- Strips `/32` from IPv4 single-host entries
-- Creates/updates UniFi Traffic Matching Lists
-- Creates/updates UniFi blocking firewall policies (External -> Internal)
+* Reads `sources.json`
+* Builds normalized source lists (prefix: `netscan_`)
+* Strips `/32` from IPv4 single*host entries
+* Creates/updates UniFi Traffic Matching Lists
+* Creates/updates UniFi blocking firewall policies (External -> Internal)
 
 Parameters:
 
-- `-ControllerUrl` (required): UniFi controller host or URL
-- `-ApiKey` (required): UniFi API key
-- `-SourcesPath` (optional): Path to source JSON. Default is `../sources.json` relative to script path
-- `-IgnoreCertificateErrors` (optional): Ignore TLS certificate errors
-- `-DryRun` (optional): Show planned actions without sending create/update requests
+* `-ControllerUrl` (required): UniFi controller host or URL
+* `-ApiKey` (required): UniFi API key
+* `-SourcesPath` (optional): Path to source JSON. Default is `../sources.json` relative to script path
+* `-IgnoreCertificateErrors` (optional): Ignore TLS certificate errors
+* `-DryRun` (optional): Show planned actions without sending create/update requests
 
-Example from repository root:
+Example usage:
 
 ```powershell
 .\scripts\unfi.ps1 -ControllerUrl <UDM_PRO_IP_ADDRESS> -ApiKey <YOUR_API_KEY> -IgnoreCertificateErrors
 ```
 
-Dry run example:
+Dry run:
 
 ```powershell
 .\scripts\unfi.ps1 -ControllerUrl <UDM_PRO_IP_ADDRESS> -ApiKey <YOUR_API_KEY> -IgnoreCertificateErrors -DryRun
-```
-
-Example from `scripts` folder:
-
-```powershell
-.\unfi.ps1 -ControllerUrl <UDM_PRO_IP_ADDRESS> -ApiKey <YOUR_API_KEY> -IgnoreCertificateErrors
 ```
