@@ -570,6 +570,33 @@
             "as": [],
             "reverse-dns": [],
             "last-updated": "1774828800000"
+        },
+        {
+            "name": "cyble",
+            "description": "ODIN (a Cyble product) stands as one of the most formidable and advanced search engines specifically designed for scanning and cataloging internet assets.",
+            "url": "https://odin.io/",
+            "remarks": "Odin/Cyble does not publish an official opt-out guide, so the IPv4 list below is woefully incomplete and was derived from actual http logs based on the user agent string. They mask their bots behind cloud providers, mainly Digital Ocean.",
+            "opt-out-official-data": false,
+            "opt-out-info": "",
+            "out-out-api-enabled": false,
+            "out-out-api-uri": "",
+            "user-agents": [
+                "Mozilla/5.0 (compatible; Odin; https://docs.getodin.com/)"
+            ],
+            "ipv4": [
+                "164.90.174.158/32",
+                "167.99.132.27/32",
+                "64.225.102.190/32",
+                "164.90.180.24/32",
+                "167.71.49.223/32",
+                "104.248.23.98/32",
+                "165.232.126.113/32",
+                "64.225.100.217/32"
+            ],
+            "ipv6": [],
+            "as": [],
+            "reverse-dns": [],
+            "last-updated": "1774828800000"
         }
     ]
 }

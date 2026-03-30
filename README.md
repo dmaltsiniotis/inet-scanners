@@ -26,7 +26,7 @@ There are four methods to implement blocking:
 
 Source entity JSON data structure:
 
-```json
+```javascript
         {
             "name": "",                         // A concise alpha-numeric name, used as a prefix for downstream generated rules.
             "description": "",                  // Usually the companies tag-line, or some other additional information.
@@ -45,7 +45,11 @@ Source entity JSON data structure:
         }
 ```
 
-## UniFi Script Usage
+## Scripts
+
+There are a number of helper scripts located in the `scripts` folder to load the data from `sources.json` into the security tool of your choice. Currently the only script implemented is one targeting Unifi/Ubiquiti firewall policies via API key.
+
+### UniFi Script Usage
 
 Script location:
 
@@ -57,7 +61,7 @@ What it does:
 * Builds normalized source lists (prefix: `netscan_`)
 * Strips `/32` from IPv4 single*host entries
 * Creates/updates UniFi Traffic Matching Lists
-* Creates/updates UniFi blocking firewall policies (External -> Internal)
+* Creates/updates UniFi blocking firewall policies (External -> Internal zones)
 
 Parameters:
 
@@ -77,4 +81,16 @@ Dry run:
 
 ```powershell
 .\scripts\unfi.ps1 -ControllerUrl <UDM_PRO_IP_ADDRESS> -ApiKey <YOUR_API_KEY> -IgnoreCertificateErrors -DryRun
+```
+
+## Appendix
+
+Method for de-duplicating a list of IP address. For example, the OpenAI IPv4 lists for the three bots have overlapping CIDR blocks, which doesn't work with some firewall policies (such as Ubiquiti hardware).
+
+```PowerShell
+Get-Content .\list.txt |
+ForEach-Object { $_.Trim() } |
+Where-Object { $_ -ne '' } |
+Sort-Object -Unique |
+Set-Content .\list-sorted.txt
 ```
